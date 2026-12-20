@@ -27,4 +27,5 @@ Thumbs.db
 # Local caches
 .cache/
 .vite/
+.wrangler/
 *.tsbuildinfo
