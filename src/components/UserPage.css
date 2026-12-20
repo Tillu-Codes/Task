@@ -1,0 +1,65 @@
+.user-page {
+  min-height: 100svh;
+  background: #f6f4f0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* The wordmark is long; keep it clear of the arrow-only log out control on phones. */
+@media (max-width: 639px) {
+  .user-page .ea-nav-logo {
+    font-size: clamp(16px, 4.6vw, 22px);
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .user-page .ea-nav-logo {
+    font-size: clamp(20px, 2.6vw, 26px);
+  }
+}
+
+/* Tailwind preflight is disabled in this app so the existing screens keep their
+own base styles. Re-create the parts of it the hero relied on, scoped to the
+user page. They use universal :where() so they have zero extra specificity and
+the component's own CSS always wins. */
+.user-page :where(h1, h2, h3, h4, p, figure, blockquote, dl, dd) {
+  margin: 0;
+}
+
+.user-page :where(ul, ol) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.user-page :where(a) {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+.user-page :where(button) {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.user-page :where(img, svg, video, canvas) {
+  display: block;
+  vertical-align: middle;
+}
+
+.user-page :where(hr) {
+  border: 0;
+}
+
+/* The nav links are grid items; make sure no list marker can leak into the bar. */
+.user-page .ea-nav li {
+  list-style: none;
+}
+
+.user-page .ea-nav li::marker {
+  content: "";
+}
